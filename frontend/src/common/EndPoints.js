@@ -1,3 +1,3 @@
 export const HomeEndpoints = {
-    latestModels: '/products?populate=*'
+    products: '/products?populate=*'
 }
