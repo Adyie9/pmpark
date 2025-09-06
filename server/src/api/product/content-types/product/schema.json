@@ -12,16 +12,19 @@
   "pluginOptions": {},
   "attributes": {
     "title": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "slug": {
       "type": "uid"
     },
     "description": {
-      "type": "blocks"
+      "type": "blocks",
+      "required": true
     },
     "price": {
-      "type": "decimal"
+      "type": "decimal",
+      "required": true
     },
     "stock": {
       "type": "biginteger"
@@ -29,6 +32,26 @@
     "images": {
       "type": "media",
       "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "isLatestModel": {
+      "type": "boolean",
+      "required": true
+    },
+    "isBestSale": {
+      "type": "boolean",
+      "required": true
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
       "allowedTypes": [
         "images",
         "files",

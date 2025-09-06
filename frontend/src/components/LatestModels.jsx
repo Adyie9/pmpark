@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaHeart, FaCartPlus } from "react-icons/fa";
+import { getLatestModels } from "../services/Home.services";
 
 const models = [
   {
@@ -24,14 +25,33 @@ const models = [
   },
 ];
 
+
+
 const LatestModels = () => {
+  const [latestModels, setLatestModels] = useState([]);
+
+  useEffect(() => {
+    const fetchLatestModels = async () => {
+      try {
+        const res = await getLatestModels();
+        console.log(res)
+        setLatestModels(res.data.data);
+        console.log(latestModels);
+      } catch (err) {
+        console.err(err)
+      }
+    }
+
+    fetchLatestModels();
+  }, [])
+
   return (
     <section className="latest-models-section">
       <h2 className="latest-models-heading">Latest Models</h2>
       <div className="latest-models-grid">
-        {models.map((model) => (
+        {latestModels?.map((model) => (
           <div className="model-card" key={model.id}>
-            <img src={model.image} alt={model.name} className="model-image" />
+            <img src={`http://localhost:1337${model?.thumbnail?.url}`} alt={model.name} className="model-image" />
             <div className="model-actions">
               <button className="wishlist-btn" title="Add to Wishlist">
                 <FaHeart />
@@ -40,31 +60,30 @@ const LatestModels = () => {
                 <FaCartPlus />
               </button>
             </div>
-            <p className="model-name">{model.name}</p>
+            <p className="model-name">{model.title}</p>
           </div>
         ))}
       </div>
       <div className="best-sale">
-      <h2 className="best-models-heading">Best Sale</h2>
-      <div className="latest-models-grid">
-        {models.map((model) => (
-          <div className="model-card" key={model.id}>
-            <img src={model.image} alt={model.name} className="model-image" />
-            <div className="model-actions">
-              <button className="wishlist-btn" title="Add to Wishlist">
-                <FaHeart />
-              </button>
-              <button className="cart-btn" title="Add to Cart">
-                <FaCartPlus />
-              </button>
+        <h2 className="best-models-heading">Best Sale</h2>
+        <div className="latest-models-grid">
+          {models.map((model) => (
+            <div className="model-card" key={model.id}>
+              <img src={model.image} alt={model.name} className="model-image" />
+              <div className="model-actions">
+                <button className="wishlist-btn" title="Add to Wishlist">
+                  <FaHeart />
+                </button>
+                <button className="cart-btn" title="Add to Cart">
+                  <FaCartPlus />
+                </button>
+              </div>
+              <p className="model-name">{model.name}</p>
             </div>
-            <p className="model-name">{model.name}</p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
       </div>
     </section>
-    
   );
 };
 
